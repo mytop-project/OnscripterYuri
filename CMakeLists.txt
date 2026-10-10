@@ -57,7 +57,11 @@ function(config_linux TARGET_NAME)
             SDL2::SDL2
             jpeg
             bz2
-            lua
+            # find_package(Lua) above already found the library; the bare
+            # name "lua" ignored that and asked the linker for liblua.so,
+            # which distributions do not ship (Debian and Ubuntu call it
+            # liblua5.4.so).
+            ${LUA_LIBRARIES}
             dl
             SDL2_ttf
             SDL2_image
